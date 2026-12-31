@@ -1,0 +1,675 @@
+<Window x:Class="ClipboardManager.Views.ClipPopupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:helpers="clr-namespace:ClipboardManager.Helpers"
+        xmlns:models="clr-namespace:ClipboardManager.Models"
+        Title="{helpers:Loc App_Title}"
+        Width="480" Height="460"
+        MinWidth="350" MinHeight="250"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        Topmost="True"
+        ResizeMode="NoResize"
+        WindowStartupLocation="Manual"
+        Deactivated="Window_Deactivated"
+        PreviewKeyDown="Window_KeyDown">
+
+    <Window.Resources>
+        <helpers:BoolToVisibilityConverter x:Key="BoolToVisibility"/>
+        <helpers:ImageThumbnailConverter x:Key="ImageThumbnail" ThumbnailWidth="48"/>
+        <helpers:ImageThumbnailConverter x:Key="ImagePreview" ThumbnailWidth="400"/>
+        <helpers:NullOrEmptyToBoolConverter x:Key="NullOrEmptyToBool"/>
+        <helpers:NullOrEmptyToVisibilityConverter x:Key="NullOrEmptyToVisibility"/>
+
+        <!-- Thin scrollbar style -->
+        <Style TargetType="ScrollBar">
+            <Setter Property="Width" Value="6"/>
+            <Setter Property="MinWidth" Value="6"/>
+        </Style>
+
+        <!-- Dark-themed ComboBox style -->
+        <ControlTemplate x:Key="DarkComboBoxToggleButton" TargetType="ToggleButton">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="20"/>
+                </Grid.ColumnDefinitions>
+                <Border x:Name="Border" Grid.ColumnSpan="2" CornerRadius="3"
+                        Background="{DynamicResource SearchBarBackground}"
+                        BorderBrush="{DynamicResource BorderColor}" BorderThickness="1"/>
+                <Path x:Name="Arrow" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center"
+                      Data="M 0 0 L 4 4 L 8 0 Z" Fill="{DynamicResource TextSecondary}"/>
+            </Grid>
+        </ControlTemplate>
+
+        <Style x:Key="DarkComboBox" TargetType="ComboBox">
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="Background" Value="{DynamicResource SearchBarBackground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="6,4"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <ToggleButton Template="{StaticResource DarkComboBoxToggleButton}"
+                                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                          Focusable="False" ClickMode="Press"/>
+                            <ContentPresenter IsHitTestVisible="False"
+                                              Content="{TemplateBinding SelectionBoxItem}"
+                                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                              ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"
+                                              Margin="8,4,24,4" VerticalAlignment="Center"
+                                              HorizontalAlignment="Left">
+                                <ContentPresenter.Resources>
+                                    <DataTemplate DataType="{x:Type models:ClipGroup}">
+                                        <TextBlock Text="{Binding Name}" Foreground="{DynamicResource TextPrimary}" FontSize="11"/>
+                                    </DataTemplate>
+                                </ContentPresenter.Resources>
+                            </ContentPresenter>
+                            <!-- Placeholder bound to Tag property of the ComboBox -->
+                            <TextBlock IsHitTestVisible="False" 
+                                       Text="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"
+                                       Foreground="{DynamicResource TextTertiary}"
+                                       Margin="8,4,24,4" VerticalAlignment="Center"
+                                       FontSize="11">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding SelectedItem, RelativeSource={RelativeSource TemplatedParent}}" Value="{x:Null}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <Popup IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom"
+                                   AllowsTransparency="True" Focusable="False" PopupAnimation="Slide">
+                                <Grid MinWidth="{TemplateBinding ActualWidth}" MaxHeight="200">
+                                    <Border Background="{DynamicResource CardBackground}"
+                                            BorderBrush="{DynamicResource BorderColor}" 
+                                            BorderThickness="1" CornerRadius="3">
+                                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                            <StackPanel IsItemsHost="True"/>
+                                        </ScrollViewer>
+                                    </Border>
+                                </Grid>
+                            </Popup>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="ItemContainerStyle">
+                <Setter.Value>
+                    <Style TargetType="ComboBoxItem">
+                        <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="Padding" Value="8,5"/>
+                        <Setter Property="Cursor" Value="Hand"/>
+                        <Style.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter Property="Background" Value="{DynamicResource ItemHoverBackground}"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="{DynamicResource ItemSelectedBackground}"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- Clip item template -->
+        <DataTemplate x:Key="ClipItemTemplate" DataType="{x:Type models:ClipEntry}">
+            <Border Padding="10,8" BorderThickness="0,0,0,1" 
+                    BorderBrush="{DynamicResource SeparatorColor}"
+                    Background="Transparent" Cursor="Hand">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Type icon or image thumbnail -->
+                    <Grid Grid.Column="0" VerticalAlignment="Center" Margin="0,0,10,0" Width="32">
+                        <TextBlock FontSize="18" HorizontalAlignment="Center"
+                                   Foreground="{DynamicResource TextSecondary}">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ContentType}" Value="Image">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding ContentType}" Value="Text">
+                                            <Setter Property="Text" Value="📝"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding ContentType}" Value="Html">
+                                            <Setter Property="Text" Value="🌐"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding ContentType}" Value="File">
+                                            <Setter Property="Text" Value="📁"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+
+                        <Image Width="32" Height="32" Stretch="UniformToFill"
+                               Source="{Binding ThumbnailContent, Converter={StaticResource ImageThumbnail}}"
+                               RenderOptions.BitmapScalingMode="HighQuality">
+                            <Image.Style>
+                                <Style TargetType="Image">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ContentType}" Value="Image">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Image.Style>
+                        </Image>
+                    </Grid>
+
+                    <!-- Content preview -->
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <!-- Text content: hidden when IsPassword is true -->
+                        <TextBlock Text="{Binding TextContent}" 
+                                   TextTrimming="CharacterEllipsis" 
+                                   MaxHeight="36"
+                                   FontSize="13"
+                                   Foreground="{DynamicResource TextPrimary}">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsPassword}" Value="True">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <!-- Password placeholder: shown when IsPassword is true -->
+                        <TextBlock Text="●●●●●●●●●●●●" 
+                                   FontSize="13"
+                                   Foreground="{DynamicResource TextSecondary}">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsPassword}" Value="True">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <!-- Description: shown below (always visible if present) -->
+                        <TextBlock Text="{Binding Description}" 
+                                   FontSize="11" FontStyle="Italic"
+                                   Foreground="{DynamicResource AccentColor}" 
+                                   Margin="0,2,0,0"
+                                   TextTrimming="CharacterEllipsis"
+                                   Visibility="{Binding Description, Converter={StaticResource NullOrEmptyToVisibility}}"/>
+                    </StackPanel>
+
+                    <!-- Pin/Favorite/Hotkey indicators -->
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Background="{DynamicResource AccentColor}" CornerRadius="3" 
+                                Padding="4,1" Margin="2,0"
+                                Visibility="{Binding Hotkey, Converter={StaticResource NullOrEmptyToVisibility}}">
+                            <TextBlock Text="{Binding Hotkey}" FontSize="9" FontWeight="Bold"
+                                       Foreground="White"/>
+                        </Border>
+                        <TextBlock Text="🛡️" FontSize="11" Margin="2,0"
+                                   Visibility="{Binding NeverDelete, Converter={StaticResource BoolToVisibility}}"/>
+                        <TextBlock Text="⭐" FontSize="11" Margin="2,0"
+                                   Visibility="{Binding IsFavorite, Converter={StaticResource BoolToVisibility}}"/>
+                        <TextBlock Text="❗" FontSize="11" Margin="2,0"
+                                   Visibility="{Binding IsImportant, Converter={StaticResource BoolToVisibility}}"/>
+                        <TextBlock Text="Ⓣ" FontSize="11" Margin="2,0"
+                                   Visibility="{Binding IsTemp, Converter={StaticResource BoolToVisibility}}"/>
+                        <Border Background="{DynamicResource SearchBarBackground}" CornerRadius="3"
+                                Padding="3,1" Margin="2,0"
+                                Visibility="{Binding ContextFilter, Converter={StaticResource NullOrEmptyToVisibility}}">
+                            <TextBlock Text="🌐" FontSize="9"
+                                       ToolTip="{Binding ContextFilter}"/>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </Window.Resources>
+
+    <!-- Main container -->
+    <Grid>
+        <!-- Resize grips (invisible borders around the window) -->
+        <Rectangle Fill="Transparent" Height="6" 
+                   VerticalAlignment="Top" HorizontalAlignment="Stretch" Cursor="SizeNS"
+                   MouseLeftButtonDown="Resize_MouseLeftButtonDown"
+                   MouseMove="Resize_MouseMove"
+                   MouseLeftButtonUp="Resize_MouseLeftButtonUp" Tag="Top"/>
+        <Rectangle Fill="Transparent" Height="6" 
+                   VerticalAlignment="Bottom" HorizontalAlignment="Stretch" Cursor="SizeNS"
+                   MouseLeftButtonDown="Resize_MouseLeftButtonDown"
+                   MouseMove="Resize_MouseMove"
+                   MouseLeftButtonUp="Resize_MouseLeftButtonUp" Tag="Bottom"/>
+        <Rectangle Fill="Transparent" Width="6" 
+                   HorizontalAlignment="Left" VerticalAlignment="Stretch" Cursor="SizeWE"
+                   MouseLeftButtonDown="Resize_MouseLeftButtonDown"
+                   MouseMove="Resize_MouseMove"
+                   MouseLeftButtonUp="Resize_MouseLeftButtonUp" Tag="Left"/>
+        <Rectangle Fill="Transparent" Width="6" 
+                   HorizontalAlignment="Right" VerticalAlignment="Stretch" Cursor="SizeWE"
+                   MouseLeftButtonDown="Resize_MouseLeftButtonDown"
+                   MouseMove="Resize_MouseMove"
+                   MouseLeftButtonUp="Resize_MouseLeftButtonUp" Tag="Right"/>
+        <!-- Corner grips -->
+        <Rectangle Fill="Transparent" Width="12" Height="12"
+                   VerticalAlignment="Bottom" HorizontalAlignment="Right" Cursor="SizeNWSE"
+                   MouseLeftButtonDown="Resize_MouseLeftButtonDown"
+                   MouseMove="Resize_MouseMove"
+                   MouseLeftButtonUp="Resize_MouseLeftButtonUp" Tag="BottomRight"/>
+        <Rectangle Fill="Transparent" Width="12" Height="12"
+                   VerticalAlignment="Top" HorizontalAlignment="Left" Cursor="SizeNWSE"
+                   MouseLeftButtonDown="Resize_MouseLeftButtonDown"
+                   MouseMove="Resize_MouseMove"
+                   MouseLeftButtonUp="Resize_MouseLeftButtonUp" Tag="TopLeft"/>
+        <Rectangle Fill="Transparent" Width="12" Height="12"
+                   VerticalAlignment="Top" HorizontalAlignment="Right" Cursor="SizeNESW"
+                   MouseLeftButtonDown="Resize_MouseLeftButtonDown"
+                   MouseMove="Resize_MouseMove"
+                   MouseLeftButtonUp="Resize_MouseLeftButtonUp" Tag="TopRight"/>
+        <Rectangle Fill="Transparent" Width="12" Height="12"
+                   VerticalAlignment="Bottom" HorizontalAlignment="Left" Cursor="SizeNESW"
+                   MouseLeftButtonDown="Resize_MouseLeftButtonDown"
+                   MouseMove="Resize_MouseMove"
+                   MouseLeftButtonUp="Resize_MouseLeftButtonUp" Tag="BottomLeft"/>
+
+        <!-- Content -->
+        <Border CornerRadius="10" Background="{DynamicResource CardBackground}" 
+                BorderBrush="{DynamicResource BorderColor}" BorderThickness="1"
+                Margin="5">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="10" ShadowDepth="2" Opacity="0.25"/>
+            </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Title bar (draggable) -->
+            <Border Grid.Row="0" Padding="12,8" Background="{DynamicResource SearchBarBackground}" 
+                    CornerRadius="10,10,0,0" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0" Text="🔍" VerticalAlignment="Center" 
+                               Margin="0,0,8,0" FontSize="14"
+                               Foreground="{DynamicResource TextSecondary}"/>
+
+                    <TextBox Grid.Column="1" 
+                             x:Name="SearchBox"
+                             Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                             BorderThickness="0" Background="Transparent"
+                             FontSize="14" VerticalAlignment="Center"
+                             Foreground="{DynamicResource TextPrimary}"
+                             Padding="4"/>
+
+                    <Button Grid.Column="2" Content="✕" 
+                            Click="ClearSearchButton_Click"
+                            Background="Transparent" BorderThickness="0"
+                            FontSize="14" Cursor="Hand" Padding="8,4"
+                            Foreground="{DynamicResource TextSecondary}"
+                            ToolTip="{helpers:Loc Popup_ClearSearchToolTip}"
+                            VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+
+            <!-- Filter toolbar -->
+            <Border Grid.Row="1" Padding="8,5" Background="{DynamicResource CardBackground}"
+                    BorderThickness="0,0,0,1" BorderBrush="{DynamicResource SeparatorColor}">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                    <!-- 1. All -->
+                    <Button x:Name="AllButton" Content="{helpers:Loc Popup_FilterAll}" Command="{Binding ShowAllCommand}" 
+                            Click="AllButton_Click"
+                            Padding="8,4" Margin="0,0,6,0" FontSize="11"
+                            Background="Transparent" BorderThickness="0" Cursor="Hand"
+                            Foreground="{DynamicResource TextSecondary}"/>
+
+                    <!-- 2. Contesto (solo icona) -->
+                    <ToggleButton x:Name="ContextFilterButton"
+                                  IsChecked="{Binding ContextFilterActive, Mode=TwoWay}"
+                                  Padding="6,4" Margin="0,0,6,0" FontSize="13"
+                                  Cursor="Hand"
+                                  BorderThickness="1">
+                        <ToggleButton.ToolTip>
+                            <ToolTip>
+                                <TextBlock>
+                                    <Run Text="{helpers:Loc Popup_FilterContextPrefix}"/>
+                                    <Run Text="{Binding LastExternalContext}"/>
+                                </TextBlock>
+                            </ToolTip>
+                        </ToggleButton.ToolTip>
+                        <ToggleButton.Style>
+                            <Style TargetType="ToggleButton">
+                                <Setter Property="Content" Value="🌐"/>
+                                <Setter Property="Background" Value="Transparent"/>
+                                <Setter Property="Foreground" Value="{DynamicResource TextSecondary}"/>
+                                <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}"/>
+                                <Style.Triggers>
+                                    <Trigger Property="IsChecked" Value="True">
+                                        <Setter Property="Foreground" Value="{DynamicResource AccentColor}"/>
+                                        <Setter Property="BorderBrush" Value="{DynamicResource AccentColor}"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ToggleButton.Style>
+                    </ToggleButton>
+
+                    <!-- 3. Preferiti (icona) -->
+                    <Button x:Name="FavoritesButton" Content="⭐" Command="{Binding ShowFavoritesCommand}" 
+                            Click="FavoritesButton_Click"
+                            ToolTip="{helpers:Loc Popup_FilterFavorites}"
+                            Padding="8,4" Margin="0,0,6,0" FontSize="14"
+                            Background="Transparent" BorderThickness="0" Cursor="Hand"
+                            Foreground="{DynamicResource TextSecondary}"/>
+
+                    <!-- 4. Importante (icona) -->
+                    <Button x:Name="ImportantButton" Content="❗" Command="{Binding ShowImportantCommand}" 
+                            Click="ImportantButton_Click"
+                            ToolTip="{helpers:Loc Popup_FilterImportant}"
+                            Padding="8,4" Margin="0,0,6,0" FontSize="14"
+                            Background="Transparent" BorderThickness="0" Cursor="Hand"
+                            Foreground="{DynamicResource TextSecondary}"/>
+
+                    <!-- 5. Temp (icona) -->
+                    <Button x:Name="TempButton" Content="Ⓣ" Command="{Binding ShowTempCommand}" 
+                            Click="TempButton_Click"
+                            ToolTip="{helpers:Loc Popup_FilterTemp}"
+                            Padding="8,4" Margin="0,0,8,0" FontSize="14"
+                            Background="Transparent" BorderThickness="0" Cursor="Hand"
+                            Foreground="{DynamicResource TextSecondary}"/>
+
+                    <!-- 6. Filters dropdown -->
+                    <Grid Margin="0,0,6,0">
+                        <ComboBox x:Name="FilterCombo"
+                                  Tag="{helpers:Loc Popup_FilterTypeToolTip}"
+                                  Style="{StaticResource DarkComboBox}"
+                                  FontSize="11" MinWidth="90"
+                                  Padding="6,4,22,4"
+                                  SelectedIndex="-1"
+                                  SelectionChanged="FilterCombo_SelectionChanged">
+                            <ComboBoxItem Content="{helpers:Loc Popup_Type_Text}" Tag="Text" Foreground="{DynamicResource TextPrimary}"/>
+                            <ComboBoxItem Content="{helpers:Loc Popup_Type_Images}" Tag="Images" Foreground="{DynamicResource TextPrimary}"/>
+                            <ComboBoxItem Content="{helpers:Loc Popup_Type_Links}" Tag="Links" Foreground="{DynamicResource TextPrimary}"/>
+                            <ComboBoxItem Content="{helpers:Loc Popup_Type_Hotkeys}" Tag="Hotkeys" Foreground="{DynamicResource TextPrimary}"/>
+                            <ComboBoxItem Content="{helpers:Loc Popup_Type_Files}" Tag="Files" Foreground="{DynamicResource TextPrimary}"/>
+                        </ComboBox>
+                        <Button x:Name="ClearFilterComboButton"
+                                Content="✕"
+                                Visibility="Collapsed"
+                                Click="ClearFilterCombo_Click"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                Margin="0,0,18,0"
+                                Width="14" Height="14"
+                                FontSize="9"
+                                Padding="0"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Cursor="Hand"
+                                Foreground="{DynamicResource TextSecondary}"
+                                ToolTip="{helpers:Loc Popup_ClearTypeFilterToolTip}"/>
+                    </Grid>
+
+                    <!-- 7. Groups dropdown -->
+                    <Grid Margin="0,0,6,0">
+                        <ComboBox x:Name="GroupsCombo"
+                                  Tag="{helpers:Loc Popup_FilterGroupToolTip}"
+                                  ItemsSource="{Binding Groups}" 
+                                  SelectedItem="{Binding SelectedGroup}"
+                                  DisplayMemberPath="Name"
+                                  Style="{StaticResource DarkComboBox}"
+                                  FontSize="11" MinWidth="90"
+                                  Padding="6,4,22,4"
+                                  SelectionChanged="GroupsCombo_SelectionChanged"/>
+                        <Button x:Name="ClearGroupsComboButton"
+                                Content="✕"
+                                Visibility="Collapsed"
+                                Click="ClearGroupsCombo_Click"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                Margin="0,0,18,0"
+                                Width="14" Height="14"
+                                FontSize="9"
+                                Padding="0"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Cursor="Hand"
+                                Foreground="{DynamicResource TextSecondary}"
+                                ToolTip="{helpers:Loc Popup_ClearGroupFilterToolTip}"/>
+                    </Grid>
+
+                    <!-- 8. Altri filtri (icona) -->
+                    <ToggleButton x:Name="OtherFiltersButton"
+                                  IsChecked="{Binding OtherFiltersVisible, Mode=TwoWay}"
+                                  Padding="6,4" Margin="0,0,0,0" FontSize="13"
+                                  Cursor="Hand"
+                                  BorderThickness="1"
+                                  ToolTip="{helpers:Loc Popup_OtherFiltersToolTip}">
+                        <ToggleButton.Style>
+                            <Style TargetType="ToggleButton">
+                                <Setter Property="Content" Value="⚙️"/>
+                                <Setter Property="Background" Value="Transparent"/>
+                                <Setter Property="Foreground" Value="{DynamicResource TextSecondary}"/>
+                                <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}"/>
+                                <Style.Triggers>
+                                    <Trigger Property="IsChecked" Value="True">
+                                        <Setter Property="Foreground" Value="{DynamicResource AccentColor}"/>
+                                        <Setter Property="BorderBrush" Value="{DynamicResource AccentColor}"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ToggleButton.Style>
+                    </ToggleButton>
+                </StackPanel>
+            </Border>
+
+            <!-- Clip list & advanced filters -->
+            <Border Grid.Row="2"
+                    Background="{DynamicResource CardBackground}"
+                    BorderBrush="{DynamicResource SeparatorColor}"
+                    BorderThickness="0,0,0,1"
+                    Padding="10,6"
+                    Visibility="{Binding OtherFiltersVisible, Converter={StaticResource BoolToVisibility}}">
+                <WrapPanel VerticalAlignment="Center">
+                    <TextBlock Text="{helpers:Loc Popup_Application}" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="{DynamicResource TextSecondary}" FontSize="11"/>
+                    <TextBox Text="{Binding SourceFilter, UpdateSourceTrigger=PropertyChanged}" Width="110" Margin="0,0,10,2" Padding="4,2" FontSize="11"/>
+                    <TextBlock Text="{helpers:Loc Popup_DateFrom}" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="{DynamicResource TextSecondary}" FontSize="11"/>
+                    <DatePicker SelectedDate="{Binding DateFrom}" Width="115" Margin="0,0,10,2" FontSize="11"/>
+                    <TextBlock Text="{helpers:Loc Popup_DateTo}" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="{DynamicResource TextSecondary}" FontSize="11"/>
+                    <DatePicker SelectedDate="{Binding DateTo}" Width="115" Margin="0,0,10,2" FontSize="11"/>
+                    <Button Content="🗑️" Command="{Binding ClearFilteredCommand}" 
+                            Margin="4,0,0,2" Padding="6,2" FontSize="13" Cursor="Hand"
+                            VerticalAlignment="Center"
+                            ToolTip="{helpers:Loc Popup_DeleteFilteredToolTip}"/>
+                </WrapPanel>
+            </Border>
+            <ListBox Grid.Row="3"
+                     x:Name="ClipList"
+                     ItemsSource="{Binding Clips}"
+                     SelectedItem="{Binding SelectedClip}"
+                     SelectionMode="Extended"
+                     ItemTemplate="{StaticResource ClipItemTemplate}"
+                     BorderThickness="0"
+                     Background="Transparent"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     VirtualizingPanel.IsVirtualizing="True"
+                     VirtualizingPanel.VirtualizationMode="Recycling"
+                     MouseDoubleClick="ClipList_MouseDoubleClick"
+                     ContextMenuOpening="ClipList_ContextMenuOpening">
+                <ListBox.ContextMenu>
+                    <ContextMenu x:Name="ClipContextMenu">
+                        <MenuItem Header="{helpers:Loc Menu_Paste}" Command="{Binding PasteClipCommand}" 
+                                  CommandParameter="{Binding SelectedClip}" InputGestureText="Enter"/>
+                        <MenuItem Header="{helpers:Loc Menu_PasteSpecial}">
+                            <MenuItem Header="{helpers:Loc Menu_TransformWithPreview}" Click="TransformPreview_Click"/>
+                            <MenuItem Header="{helpers:Loc Menu_PlainText}" 
+                                      Command="{Binding PasteAsPlainTextCommand}" 
+                                      CommandParameter="{Binding SelectedClip}"/>
+                            <MenuItem Header="{helpers:Loc Menu_Uppercase}" 
+                                      Command="{Binding PasteAsUppercaseCommand}" 
+                                      CommandParameter="{Binding SelectedClip}"/>
+                            <MenuItem Header="{helpers:Loc Menu_Lowercase}" 
+                                      Command="{Binding PasteAsLowercaseCommand}" 
+                                      CommandParameter="{Binding SelectedClip}"/>
+                            <MenuItem Header="{helpers:Loc Menu_TitleCase}" 
+                                      Command="{Binding PasteAsTitleCaseCommand}" 
+                                      CommandParameter="{Binding SelectedClip}"/>
+                            <MenuItem Header="{helpers:Loc Menu_CamelCase}" 
+                                      Command="{Binding PasteAsCamelCaseCommand}" 
+                                      CommandParameter="{Binding SelectedClip}"/>
+                            <MenuItem Header="{helpers:Loc Menu_SnakeCase}" 
+                                      Command="{Binding PasteAsSnakeCaseCommand}" 
+                                      CommandParameter="{Binding SelectedClip}"/>
+                            <MenuItem Header="{helpers:Loc Menu_TrimWhitespace}" 
+                                      Command="{Binding PasteAsTrimmedCommand}" 
+                                      CommandParameter="{Binding SelectedClip}"/>
+                            <MenuItem Header="{helpers:Loc Menu_SingleLine}" 
+                                      Command="{Binding PasteAsSingleLineCommand}" 
+                                      CommandParameter="{Binding SelectedClip}"/>
+                            <MenuItem Header="{helpers:Loc Menu_SqlFormat}" 
+                                      Command="{Binding PasteAsSqlFormatCommand}" 
+                                      CommandParameter="{Binding SelectedClip}"/>
+                        </MenuItem>
+                        <MenuItem Header="{helpers:Loc Menu_ComposeWithPreview}" Click="ComposeSelection_Click"/>
+                        <MenuItem Header="{helpers:Loc Menu_ExportSelection}" Click="ExportSelection_Click"/>
+                        <MenuItem x:Name="EditImageMenuItem" Header="{helpers:Loc Menu_EditImage}" 
+                                  Click="EditImage_Click"
+                                  InputGestureText="E"
+                                  Visibility="Collapsed"/>
+                        <MenuItem x:Name="PasteOcrMenuItem" Header="{helpers:Loc Menu_PasteOcr}" 
+                                  Click="PasteOcr_Click"
+                                  Visibility="Collapsed"/>
+                        <Separator/>
+                        <MenuItem Header="{helpers:Loc Menu_Favorite}" Command="{Binding ToggleFavoriteCommand}" 
+                                  CommandParameter="{Binding SelectedClip}"/>
+                        <MenuItem Header="{helpers:Loc Menu_Important}" Command="{Binding ToggleImportantCommand}" 
+                                  CommandParameter="{Binding SelectedClip}"/>
+                        <MenuItem Header="{helpers:Loc Menu_Temp}" Command="{Binding ToggleTempCommand}" 
+                                  CommandParameter="{Binding SelectedClip}"/>
+                        <MenuItem Header="{helpers:Loc Menu_Pin}" Command="{Binding TogglePinCommand}" CommandParameter="{Binding SelectedClip}"/>
+                        <MenuItem Header="{helpers:Loc Menu_MoveToGroup}" x:Name="MoveToGroupMenuItem"/>
+                        <MenuItem Header="{helpers:Loc Menu_NeverDelete}" Command="{Binding ToggleNeverDeleteCommand}" 
+                                  CommandParameter="{Binding SelectedClip}"/>
+                        <MenuItem Header="{helpers:Loc Menu_Properties}" Click="Properties_Click"/>
+                        <Separator/>
+                        <MenuItem Header="{helpers:Loc Menu_Delete}" Command="{Binding DeleteClipCommand}" 
+                                  CommandParameter="{Binding SelectedClip}" InputGestureText="Shift+Del"/>
+                    </ContextMenu>
+                </ListBox.ContextMenu>
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem">
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                        <Setter Property="Padding" Value="0"/>
+                        <Setter Property="Background" Value="Transparent"/>
+                        <EventSetter Event="MouseEnter" Handler="ClipItem_MouseEnter"/>
+                        <EventSetter Event="MouseLeave" Handler="ClipItem_MouseLeave"/>
+                        <Style.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="{DynamicResource ItemSelectedBackground}"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="{DynamicResource ItemHoverBackground}"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </ListBox.ItemContainerStyle>
+            </ListBox>
+
+            <!-- Image preview popup (shown on hover over image items) -->
+            <Popup x:Name="ImagePreviewPopup" 
+                   AllowsTransparency="True" 
+                   Placement="Right"
+                   PlacementTarget="{Binding ElementName=ClipList}"
+                   HorizontalOffset="5"
+                   IsHitTestVisible="False"
+                   StaysOpen="True"
+                   PopupAnimation="None">
+                <Border Background="{DynamicResource CardBackground}" 
+                        BorderBrush="{DynamicResource BorderColor}" 
+                        BorderThickness="1" CornerRadius="6"
+                        Padding="4"
+                        MaxWidth="420" MaxHeight="420">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="8" ShadowDepth="2" Opacity="0.3"/>
+                    </Border.Effect>
+                    <Image x:Name="PreviewImage" 
+                           Stretch="Uniform"
+                           RenderOptions.BitmapScalingMode="HighQuality"
+                           MaxWidth="400" MaxHeight="400"/>
+                </Border>
+            </Popup>
+
+            <!-- Text preview popup (shown on hover over text items) -->
+            <Popup x:Name="TextPreviewPopup" 
+                   AllowsTransparency="True" 
+                   Placement="Right"
+                   PlacementTarget="{Binding ElementName=ClipList}"
+                   HorizontalOffset="5"
+                   IsHitTestVisible="False"
+                   StaysOpen="True"
+                   PopupAnimation="None">
+                <Border Background="{DynamicResource CardBackground}" 
+                        BorderBrush="{DynamicResource BorderColor}" 
+                        BorderThickness="1" CornerRadius="6"
+                        Padding="10"
+                        MaxWidth="420" MaxHeight="350">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="8" ShadowDepth="2" Opacity="0.3"/>
+                    </Border.Effect>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" 
+                                  HorizontalScrollBarVisibility="Disabled">
+                        <TextBlock x:Name="PreviewText"
+                                   TextWrapping="Wrap"
+                                   FontFamily="Consolas"
+                                   FontSize="12"
+                                   Foreground="{DynamicResource TextPrimary}"
+                                   MaxWidth="390"/>
+                    </ScrollViewer>
+                </Border>
+            </Popup>
+
+            <!-- Status bar + resize grip -->
+            <Border Grid.Row="4" Padding="12,8" Background="{DynamicResource StatusBarBackground}"
+                    CornerRadius="0,0,10,10">
+                <Grid>
+                    <TextBlock Text="{Binding StatusText}" 
+                               Margin="0,0,110,0" TextTrimming="CharacterEllipsis"
+                               FontSize="11" Foreground="{DynamicResource TextSecondary}"
+                               VerticalAlignment="Center"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <Button Content="{helpers:Loc Popup_LoadMore}" Command="{Binding LoadMoreCommand}" Visibility="{Binding HasMore, Converter={StaticResource BoolToVisibility}}" Padding="6,3" Margin="0,0,8,0"/>
+                        <!-- Resize grip indicator -->
+                        <TextBlock Text="⋮⋮" FontSize="10" Foreground="{DynamicResource TextTertiary}"
+                                   VerticalAlignment="Center" Cursor="SizeNWSE"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+    </Grid>
+</Window>

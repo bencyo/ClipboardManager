@@ -1,0 +1,43 @@
+name: Feature Request
+description: Suggest an idea or enhancement for Clipboard Manager.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for suggesting a feature!
+        Please note: **Clipboard Manager is strictly 100% offline and local-only.** Feature suggestions requiring cloud sync, web telemetry, or external servers will not be accepted.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Is your feature request related to a problem?
+      description: A clear description of what the problem or limitation is.
+      placeholder: I am always frustrated when...
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Describe the solution you'd like
+      description: A clear and concise description of what you want to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Describe alternatives you've considered
+      description: Any alternative solutions or features you have considered.
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Additional Context
+      description: Add any mockups, screenshots, or context about the feature request here.
+  - type: checkboxes
+    id: offline-check
+    attributes:
+      label: Principle Check
+      options:
+        - label: I confirm this feature does not require cloud services, network access, or external tracking (strictly local/offline).
+          required: true
+

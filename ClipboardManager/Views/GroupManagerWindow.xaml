@@ -1,0 +1,59 @@
+<Window x:Class="ClipboardManager.Views.GroupManagerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:helpers="clr-namespace:ClipboardManager.Helpers"
+        Title="{helpers:Loc GroupMgr_Title}"
+        Width="400" Height="400"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="{DynamicResource WindowBackground}">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Title -->
+        <TextBlock Grid.Row="0" Text="{helpers:Loc GroupMgr_Header}" FontSize="18" FontWeight="SemiBold"
+                   Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,12"/>
+
+        <!-- Group list -->
+        <ListBox Grid.Row="1" ItemsSource="{Binding Groups}" 
+                 SelectedItem="{Binding SelectedGroup}"
+                 DisplayMemberPath="Name"
+                 BorderThickness="1" BorderBrush="{DynamicResource BorderColor}"
+                 Background="{DynamicResource CardBackground}"
+                 Foreground="{DynamicResource TextPrimary}"
+                 Margin="0,0,0,12"/>
+
+        <!-- New group input -->
+        <Grid Grid.Row="2" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBox Grid.Column="0" Text="{Binding NewGroupName, UpdateSourceTrigger=PropertyChanged}"
+                     Padding="8,6" FontSize="13" Margin="0,0,8,0"
+                     VerticalAlignment="Center"/>
+
+            <Button Grid.Column="1" Content="{helpers:Loc GroupMgr_Create}" Command="{Binding CreateGroupCommand}"
+                    Padding="12,6" Margin="0,0,4,0" FontSize="12"/>
+
+            <Button Grid.Column="2" Content="{helpers:Loc GroupMgr_Rename}" Command="{Binding RenameGroupCommand}"
+                    Padding="12,6" Margin="0,0,4,0" FontSize="12"/>
+
+            <Button Grid.Column="3" Content="{helpers:Loc GroupMgr_Delete}" Command="{Binding DeleteGroupCommand}"
+                    Padding="12,6" FontSize="12" Foreground="Red"/>
+        </Grid>
+
+        <!-- Status -->
+        <TextBlock Grid.Row="3" Text="{Binding StatusMessage}" 
+                   FontSize="11" Foreground="{DynamicResource AccentColor}"/>
+    </Grid>
+</Window>

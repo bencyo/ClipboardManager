@@ -1,0 +1,1171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Annotator_Arrow" xml:space="preserve">
+    <value>Freccia</value>
+  </data>
+  <data name="Annotator_Circle" xml:space="preserve">
+    <value>Cerchio</value>
+  </data>
+  <data name="Annotator_Color" xml:space="preserve">
+    <value>Colore:</value>
+  </data>
+  <data name="Annotator_Copy" xml:space="preserve">
+    <value>Copia</value>
+  </data>
+  <data name="Annotator_CopyToolTip" xml:space="preserve">
+    <value>Copia negli appunti e chiudi (Ctrl+C o Invio)</value>
+  </data>
+  <data name="Annotator_Cover" xml:space="preserve">
+    <value>Copri</value>
+  </data>
+  <data name="Annotator_Crop" xml:space="preserve">
+    <value>Ritaglia</value>
+  </data>
+  <data name="Annotator_Highlighter" xml:space="preserve">
+    <value>Evidenziatore</value>
+  </data>
+  <data name="Annotator_Hint" xml:space="preserve">
+    <value>Trascina con il mouse per disegnare o evidenziare. Premi Invio o Copia per usare l'immagine.</value>
+  </data>
+  <data name="Annotator_Line" xml:space="preserve">
+    <value>Linea</value>
+  </data>
+  <data name="Annotator_PasteDirect" xml:space="preserve">
+    <value>Incolla Subito</value>
+  </data>
+  <data name="Annotator_PasteDirectToolTip" xml:space="preserve">
+    <value>Copia negli appunti e incolla subito nella finestra precedente (Ctrl+Shift+V)</value>
+  </data>
+  <data name="Annotator_Pen" xml:space="preserve">
+    <value>Penna</value>
+  </data>
+  <data name="Annotator_Pixelate" xml:space="preserve">
+    <value>Pixela</value>
+  </data>
+  <data name="Annotator_Rectangle" xml:space="preserve">
+    <value>Rettangolo</value>
+  </data>
+  <data name="Annotator_Redo" xml:space="preserve">
+    <value>Ripristina</value>
+  </data>
+  <data name="Annotator_RedoToolTip" xml:space="preserve">
+    <value>Ripristina azione (Ctrl+Y)</value>
+  </data>
+  <data name="Annotator_ResetStep" xml:space="preserve">
+    <value>Resetta Step (1)</value>
+  </data>
+  <data name="Annotator_ResetStepToolTip" xml:space="preserve">
+    <value>Reimposta il contatore a 1</value>
+  </data>
+  <data name="Annotator_Save" xml:space="preserve">
+    <value>Salva</value>
+  </data>
+  <data name="Annotator_SaveToolTip" xml:space="preserve">
+    <value>Salva come file immagine PNG/JPEG (Ctrl+S)</value>
+  </data>
+  <data name="Annotator_Step" xml:space="preserve">
+    <value>Step</value>
+  </data>
+  <data name="Annotator_Stroke" xml:space="preserve">
+    <value>Tratto:</value>
+  </data>
+  <data name="Annotator_StrokeExtra" xml:space="preserve">
+    <value>Extra (16px)</value>
+  </data>
+  <data name="Annotator_StrokeMedium" xml:space="preserve">
+    <value>Medio (4px)</value>
+  </data>
+  <data name="Annotator_StrokeThick" xml:space="preserve">
+    <value>Spesso (8px)</value>
+  </data>
+  <data name="Annotator_StrokeThin" xml:space="preserve">
+    <value>Fine (2px)</value>
+  </data>
+  <data name="Annotator_Text" xml:space="preserve">
+    <value>Testo</value>
+  </data>
+  <data name="Annotator_Title" xml:space="preserve">
+    <value>Modifica e Annota Immagine - Clipboard Manager</value>
+  </data>
+  <data name="Annotator_ToolArrow" xml:space="preserve">
+    <value>Freccia direzionale (A)</value>
+  </data>
+  <data name="Annotator_ToolBadge" xml:space="preserve">
+    <value>Badge numerati sequenziali (1, 2, 3...)</value>
+  </data>
+  <data name="Annotator_ToolBlur" xml:space="preserve">
+    <value>Pixelatura decorativa (B)</value>
+  </data>
+  <data name="Annotator_ToolCrop" xml:space="preserve">
+    <value>Ritaglio Immagine (X)</value>
+  </data>
+  <data name="Annotator_ToolEllipse" xml:space="preserve">
+    <value>Cerchio / Ellisse (C)</value>
+  </data>
+  <data name="Annotator_ToolHighlighter" xml:space="preserve">
+    <value>Evidenziatore semitrasparente (H)</value>
+  </data>
+  <data name="Annotator_ToolLine" xml:space="preserve">
+    <value>Linea retta (L)</value>
+  </data>
+  <data name="Annotator_ToolPen" xml:space="preserve">
+    <value>Penna a mano libera (P)</value>
+  </data>
+  <data name="Annotator_ToolRectangle" xml:space="preserve">
+    <value>Rettangolo (R)</value>
+  </data>
+  <data name="Annotator_ToolRedact" xml:space="preserve">
+    <value>Copertura opaca nell'immagine esportata</value>
+  </data>
+  <data name="Annotator_ToolText" xml:space="preserve">
+    <value>Casella di Testo (T)</value>
+  </data>
+  <data name="Annotator_Undo" xml:space="preserve">
+    <value>Annulla</value>
+  </data>
+  <data name="Annotator_UndoToolTip" xml:space="preserve">
+    <value>Annulla ultima azione (Ctrl+Z)</value>
+  </data>
+  <data name="Annotator_Zoom100ToolTip" xml:space="preserve">
+    <value>Dimensione Originale (100%)</value>
+  </data>
+  <data name="Annotator_ZoomFitToolTip" xml:space="preserve">
+    <value>Adatta alla Finestra</value>
+  </data>
+  <data name="Annotator_ZoomInToolTip" xml:space="preserve">
+    <value>Aumenta Zoom (Ctrl++ o Rotellina)</value>
+  </data>
+  <data name="Annotator_ZoomOutToolTip" xml:space="preserve">
+    <value>Riduci Zoom (Ctrl+- o Rotellina)</value>
+  </data>
+  <data name="App_AlreadyRunning" xml:space="preserve">
+    <value>Clipboard Manager è già in esecuzione.</value>
+  </data>
+  <data name="App_HotkeyUnavailableMsg" xml:space="preserve">
+    <value>Apri le impostazioni dal menu dell'icona e scegli un'altra combinazione.</value>
+  </data>
+  <data name="App_HotkeyUnavailableTitle" xml:space="preserve">
+    <value>Scorciatoia non disponibile</value>
+  </data>
+  <data name="App_NewClipCaptured" xml:space="preserve">
+    <value>Nuova clip acquisita.</value>
+  </data>
+  <data name="App_Paused" xml:space="preserve">
+    <value>Clipboard Manager · Pausa</value>
+  </data>
+  <data name="App_RestartFailed" xml:space="preserve">
+    <value>Riavvio non riuscito</value>
+  </data>
+  <data name="App_StartupFailed" xml:space="preserve">
+    <value>Impossibile avviare Clipboard Manager.
+{0}
+Consulta i log nella cartella dati.</value>
+  </data>
+  <data name="App_StartWithWindowsFailed" xml:space="preserve">
+    <value>Impossibile applicare l'avvio automatico. Controllare le impostazioni.</value>
+  </data>
+  <data name="App_Title" xml:space="preserve">
+    <value>Clipboard Manager</value>
+  </data>
+  <data name="App_UnexpectedError" xml:space="preserve">
+    <value>Si è verificato un errore inatteso. L'applicazione verrà chiusa; i dettagli sono nei log.</value>
+  </data>
+  <data name="Btn_Apply" xml:space="preserve">
+    <value>Applica</value>
+  </data>
+  <data name="Btn_Cancel" xml:space="preserve">
+    <value>Annulla</value>
+  </data>
+  <data name="Btn_Clear" xml:space="preserve">
+    <value>Pulisci</value>
+  </data>
+  <data name="Btn_Close" xml:space="preserve">
+    <value>Chiudi</value>
+  </data>
+  <data name="Btn_Continue" xml:space="preserve">
+    <value>Continua</value>
+  </data>
+  <data name="Btn_Delete" xml:space="preserve">
+    <value>Elimina</value>
+  </data>
+  <data name="Btn_OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Btn_Save" xml:space="preserve">
+    <value>Salva</value>
+  </data>
+  <data name="Clip_ImagePlaceholder" xml:space="preserve">
+    <value>[Immagine {0}×{1}]</value>
+  </data>
+  <data name="Common_Never" xml:space="preserve">
+    <value>Mai</value>
+  </data>
+  <data name="Common_NoGroup" xml:space="preserve">
+    <value>(Nessun gruppo)</value>
+  </data>
+  <data name="Common_None" xml:space="preserve">
+    <value>(nessuno)</value>
+  </data>
+  <data name="Common_ProtectedContent" xml:space="preserve">
+    <value>[Contenuto protetto]</value>
+  </data>
+  <data name="Common_ProtectedContentTransformReady" xml:space="preserve">
+    <value>[Contenuto protetto: trasformazione pronta]</value>
+  </data>
+  <data name="Common_TimesMultiple" xml:space="preserve">
+    <value>{0} volte</value>
+  </data>
+  <data name="Common_TimesOnce" xml:space="preserve">
+    <value>1 volta</value>
+  </data>
+  <data name="Common_Unknown" xml:space="preserve">
+    <value>Sconosciuta</value>
+  </data>
+  <data name="Compose_Help" xml:space="preserve">
+    <value>Ordina gli elementi e scegli come incollarli.</value>
+  </data>
+  <data name="Compose_MoveDown" xml:space="preserve">
+    <value>Sposta giù</value>
+  </data>
+  <data name="Compose_MoveUp" xml:space="preserve">
+    <value>Sposta su</value>
+  </data>
+  <data name="Compose_OneAtATime" xml:space="preserve">
+    <value>Una clip alla volta (riapri il popup, poi Ctrl+Invio per la prossima)</value>
+  </data>
+  <data name="Compose_OriginalFormatsNote" xml:space="preserve">
+    <value>Con formati originali, le clip vengono inviate in sequenza: il risultato dipende dalla velocità della destinazione.</value>
+  </data>
+  <data name="Compose_Paste" xml:space="preserve">
+    <value>Incolla</value>
+  </data>
+  <data name="Compose_Separator" xml:space="preserve">
+    <value>Separatore</value>
+  </data>
+  <data name="Compose_SepComma" xml:space="preserve">
+    <value>Virgola</value>
+  </data>
+  <data name="Compose_SepCustom" xml:space="preserve">
+    <value>Personalizzato</value>
+  </data>
+  <data name="Compose_SepNewLine" xml:space="preserve">
+    <value>Nuova riga</value>
+  </data>
+  <data name="Compose_SepTab" xml:space="preserve">
+    <value>Tab</value>
+  </data>
+  <data name="Compose_SingleText" xml:space="preserve">
+    <value>Componi un unico testo</value>
+  </data>
+  <data name="Compose_Title" xml:space="preserve">
+    <value>Componi selezione</value>
+  </data>
+  <data name="Dialog_ArchiveStatsBody" xml:space="preserve">
+    <value>Clip: {0}
+Contenuti: {1:F1} MB
+Database e journal: {2:F1} MB
+
+Il limite dimensionale si applica ai contenuti. La compattazione recupera lo spazio libero del database.</value>
+  </data>
+  <data name="Dialog_ArchiveStatsTitle" xml:space="preserve">
+    <value>Archivio</value>
+  </data>
+  <data name="Dialog_ClearArchiveTitle" xml:space="preserve">
+    <value>Pulizia archivio</value>
+  </data>
+  <data name="Dialog_ClearFilteredConfirm" xml:space="preserve">
+    <value>Eliminare tutti i risultati del filtro, anche quelli non ancora caricati? Le clip 'Non cancellare mai' saranno conservate.</value>
+  </data>
+  <data name="Dialog_EditDescriptionTitle" xml:space="preserve">
+    <value>Modifica descrizione</value>
+  </data>
+  <data name="Dialog_ElevatedTargetPrompt" xml:space="preserve">
+    <value>La destinazione richiede privilegi amministrativi. Riavviare Clipboard Manager come amministratore?</value>
+  </data>
+  <data name="Error_ActiveWindowChanged" xml:space="preserve">
+    <value>La finestra attiva è cambiata: incolla annullato.</value>
+  </data>
+  <data name="Error_AppPathUnavailable" xml:space="preserve">
+    <value>Percorso applicazione non disponibile.</value>
+  </data>
+  <data name="Error_AutoDeleteDaysRange" xml:space="preserve">
+    <value>Conservazione: da 0 a 36.500 giorni.</value>
+  </data>
+  <data name="Error_BackupPasswordMin12" xml:space="preserve">
+    <value>La password del backup deve contenere almeno 12 caratteri.</value>
+  </data>
+  <data name="Error_ClipboardListenerRegistrationFailed" xml:space="preserve">
+    <value>Registrazione monitor clipboard non riuscita.</value>
+  </data>
+  <data name="Error_ClipNoFilePaths" xml:space="preserve">
+    <value>La clip non contiene percorsi di file.</value>
+  </data>
+  <data name="Error_ClipNoLongerAvailable" xml:space="preserve">
+    <value>La clip non è più disponibile.</value>
+  </data>
+  <data name="Error_ClipNoLongerInArchive" xml:space="preserve">
+    <value>La clip non è più nell'archivio.</value>
+  </data>
+  <data name="Error_ClipNoText" xml:space="preserve">
+    <value>La clip non contiene testo.</value>
+  </data>
+  <data name="Error_ClipReferencesMissingGroup" xml:space="preserve">
+    <value>Una clip fa riferimento a un gruppo mancante.</value>
+  </data>
+  <data name="Error_ContentLimitsInvalid" xml:space="preserve">
+    <value>Limiti contenuti non validi (massimo 1 GB per clip).</value>
+  </data>
+  <data name="Error_DuplicateGroupId" xml:space="preserve">
+    <value>Identificatore gruppo duplicato.</value>
+  </data>
+  <data name="Error_EncryptedBackupExceeds128MB" xml:space="preserve">
+    <value>Il backup protetto supera 128 MB: esportare una selezione più piccola.</value>
+  </data>
+  <data name="Error_EnterBackupPassword" xml:space="preserve">
+    <value>Inserire la password del backup.</value>
+  </data>
+  <data name="Error_ExportExceeds512MB" xml:space="preserve">
+    <value>Esportazione oltre 512 MB: esportare una selezione o usare il backup SQLite.</value>
+  </data>
+  <data name="Error_FocusNotGranted" xml:space="preserve">
+    <value>Windows non ha concesso il focus alla finestra di destinazione.</value>
+  </data>
+  <data name="Error_GroupNameExists" xml:space="preserve">
+    <value>Esiste già un gruppo con questo nome.</value>
+  </data>
+  <data name="Error_GroupNameLength" xml:space="preserve">
+    <value>Il nome del gruppo deve contenere da 1 a 200 caratteri.</value>
+  </data>
+  <data name="Error_HotkeyInUse" xml:space="preserve">
+    <value>Scorciatoia già in uso: la combinazione precedente resta attiva.</value>
+  </data>
+  <data name="Error_ImageExceeds64MP" xml:space="preserve">
+    <value>L'immagine supera 64 milioni di pixel.</value>
+  </data>
+  <data name="Error_ImageNoData" xml:space="preserve">
+    <value>L'immagine non contiene dati.</value>
+  </data>
+  <data name="Error_ImportedClipExceeds64MB" xml:space="preserve">
+    <value>Una clip importata supera 64 MB.</value>
+  </data>
+  <data name="Error_ImportFileExceeds512MB" xml:space="preserve">
+    <value>Il file di importazione supera 512 MB.</value>
+  </data>
+  <data name="Error_InvalidClip" xml:space="preserve">
+    <value>Clip non valida.</value>
+  </data>
+  <data name="Error_InvalidClipMetadata" xml:space="preserve">
+    <value>Metadati della clip non validi.</value>
+  </data>
+  <data name="Error_InvalidFileList" xml:space="preserve">
+    <value>Lista file non valida.</value>
+  </data>
+  <data name="Error_InvalidGroupName" xml:space="preserve">
+    <value>Nome del gruppo non valido.</value>
+  </data>
+  <data name="Error_InvalidHotkey" xml:space="preserve">
+    <value>Combinazione di tasti non valida.</value>
+  </data>
+  <data name="Error_InvalidImageDimensions" xml:space="preserve">
+    <value>Dimensioni immagine non valide (massimo 64 milioni di pixel).</value>
+  </data>
+  <data name="Error_InvalidImportFile" xml:space="preserve">
+    <value>File di importazione non valido.</value>
+  </data>
+  <data name="Error_InvalidLanguage" xml:space="preserve">
+    <value>La lingua deve essere 'en' oppure 'it'.</value>
+  </data>
+  <data name="Error_InvalidProtectedBackupSize" xml:space="preserve">
+    <value>Dimensione del backup protetto non valida.</value>
+  </data>
+  <data name="Error_InvalidProtectedContent" xml:space="preserve">
+    <value>Contenuto protetto non valido.</value>
+  </data>
+  <data name="Error_InvalidRule" xml:space="preserve">
+    <value>Regola non valida: controllare applicazione, gruppo, tag e durata.</value>
+  </data>
+  <data name="Error_InvalidRuleContentType" xml:space="preserve">
+    <value>Tipo di contenuto della regola non valido.</value>
+  </data>
+  <data name="Error_InvalidTheme" xml:space="preserve">
+    <value>Tema non valido.</value>
+  </data>
+  <data name="Error_Max100Rules" xml:space="preserve">
+    <value>Massimo 100 regole consentite.</value>
+  </data>
+  <data name="Error_MaxClipCountRange" xml:space="preserve">
+    <value>Numero massimo di clip: da 1 a 1.000.000.</value>
+  </data>
+  <data name="Error_MaxHistorySizeMbRange" xml:space="preserve">
+    <value>Spazio massimo: da 1 MB a 1 TB.</value>
+  </data>
+  <data name="Error_MissingClipContent" xml:space="preserve">
+    <value>Contenuto della clip mancante.</value>
+  </data>
+  <data name="Error_MissingImage" xml:space="preserve">
+    <value>Immagine mancante.</value>
+  </data>
+  <data name="Error_NoTextInImage" xml:space="preserve">
+    <value>Nessun testo rilevato nell'immagine.</value>
+  </data>
+  <data name="Error_OcrLanguageNotInstalled" xml:space="preserve">
+    <value>Lingua OCR non installata: aggiungerla nelle impostazioni lingua di Windows o scegliere un'altra lingua.</value>
+  </data>
+  <data name="Error_PreviewSettingsInvalid" xml:space="preserve">
+    <value>Preview: ritardo 100–10.000 ms, dimensione 100–1.600 px; reset filtri 0–86.400 s.</value>
+  </data>
+  <data name="Error_ReleaseShortcutKeys" xml:space="preserve">
+    <value>Rilasciare i tasti della scorciatoia prima di incollare.</value>
+  </data>
+  <data name="Error_SelectBackupDifferentFromActive" xml:space="preserve">
+    <value>Selezionare un backup diverso dall'archivio attivo.</value>
+  </data>
+  <data name="Error_SelectExternalWindow" xml:space="preserve">
+    <value>Selezionare una finestra esterna in cui incollare.</value>
+  </data>
+  <data name="Error_SelectionTooLarge" xml:space="preserve">
+    <value>La selezione supera 128 MB: seleziona meno elementi per volta.</value>
+  </data>
+  <data name="Error_SelectionTooManyImages" xml:space="preserve">
+    <value>La selezione contiene troppe immagini: incolla meno elementi per volta.</value>
+  </data>
+  <data name="Error_SendKeysRejected" xml:space="preserve">
+    <value>Windows ha rifiutato l'invio dei tasti. Verificare i permessi della destinazione.</value>
+  </data>
+  <data name="Error_TargetWindowUnavailable" xml:space="preserve">
+    <value>La finestra di destinazione non è più disponibile.</value>
+  </data>
+  <data name="Error_TempRetentionHoursRange" xml:space="preserve">
+    <value>Durata clip temporanee: da 1 a 8.760 ore.</value>
+  </data>
+  <data name="Error_TextCompositionRequiresText" xml:space="preserve">
+    <value>La composizione in testo richiede clip testuali.</value>
+  </data>
+  <data name="Error_UnsupportedFormatOrVersion" xml:space="preserve">
+    <value>Formato o versione del file non supportati.</value>
+  </data>
+  <data name="Error_UseOcrPaste" xml:space="preserve">
+    <value>Per convertire un'immagine in testo usa Incolla testo OCR.</value>
+  </data>
+  <data name="Filter_ExportArchives" xml:space="preserve">
+    <value>Backup cifrato, incluse Password (*.clipbak)|*.clipbak|JSON, escluse Password (*.json)|*.json</value>
+  </data>
+  <data name="Filter_ImportArchives" xml:space="preserve">
+    <value>Archivio (*.json;*.clipbak)|*.json;*.clipbak|Tutti i file|*.*</value>
+  </data>
+  <data name="Filter_SqliteDatabase" xml:space="preserve">
+    <value>Database SQLite (*.db)|*.db</value>
+  </data>
+  <data name="GroupMgr_Create" xml:space="preserve">
+    <value>Crea</value>
+  </data>
+  <data name="GroupMgr_Created" xml:space="preserve">
+    <value>Gruppo creato.</value>
+  </data>
+  <data name="GroupMgr_Delete" xml:space="preserve">
+    <value>Elimina</value>
+  </data>
+  <data name="GroupMgr_Deleted" xml:space="preserve">
+    <value>Gruppo eliminato. Le clip sono state spostate tra quelle non raggruppate.</value>
+  </data>
+  <data name="GroupMgr_EnterName" xml:space="preserve">
+    <value>Inserisci un nome per il gruppo.</value>
+  </data>
+  <data name="GroupMgr_EnterNewName" xml:space="preserve">
+    <value>Inserisci il nuovo nome nel campo di testo.</value>
+  </data>
+  <data name="GroupMgr_Header" xml:space="preserve">
+    <value>Gruppi</value>
+  </data>
+  <data name="GroupMgr_Rename" xml:space="preserve">
+    <value>Rinomina</value>
+  </data>
+  <data name="GroupMgr_Renamed" xml:space="preserve">
+    <value>Gruppo rinominato.</value>
+  </data>
+  <data name="GroupMgr_SelectToDelete" xml:space="preserve">
+    <value>Seleziona un gruppo da eliminare.</value>
+  </data>
+  <data name="GroupMgr_SelectToRename" xml:space="preserve">
+    <value>Seleziona un gruppo da rinominare.</value>
+  </data>
+  <data name="GroupMgr_Title" xml:space="preserve">
+    <value>Gestione Gruppi</value>
+  </data>
+  <data name="Import_Result" xml:space="preserve">
+    <value>Importate {0} clip, ignorati {1} duplicati; {2} tasti rapidi già occupati mantenuti sull'archivio locale.</value>
+  </data>
+  <data name="Menu_CamelCase" xml:space="preserve">
+    <value>camelCase</value>
+  </data>
+  <data name="Menu_ComposeWithPreview" xml:space="preserve">
+    <value>Componi selezione con anteprima…</value>
+  </data>
+  <data name="Menu_Delete" xml:space="preserve">
+    <value>Elimina</value>
+  </data>
+  <data name="Menu_EditImage" xml:space="preserve">
+    <value>Modifica / Annota immagine</value>
+  </data>
+  <data name="Menu_ExportSelection" xml:space="preserve">
+    <value>Esporta selezione…</value>
+  </data>
+  <data name="Menu_Favorite" xml:space="preserve">
+    <value>Preferito</value>
+  </data>
+  <data name="Menu_Important" xml:space="preserve">
+    <value>Importante</value>
+  </data>
+  <data name="Menu_Lowercase" xml:space="preserve">
+    <value>minuscolo</value>
+  </data>
+  <data name="Menu_MoveToGroup" xml:space="preserve">
+    <value>Sposta nel gruppo</value>
+  </data>
+  <data name="Menu_NeverDelete" xml:space="preserve">
+    <value>Non cancellare mai</value>
+  </data>
+  <data name="Menu_Paste" xml:space="preserve">
+    <value>Incolla</value>
+  </data>
+  <data name="Menu_PasteOcr" xml:space="preserve">
+    <value>Incolla testo OCR</value>
+  </data>
+  <data name="Menu_PasteSpecial" xml:space="preserve">
+    <value>Incolla speciale</value>
+  </data>
+  <data name="Menu_Pin" xml:space="preserve">
+    <value>Fissa / libera</value>
+  </data>
+  <data name="Menu_PlainText" xml:space="preserve">
+    <value>Testo semplice (senza formattazione)</value>
+  </data>
+  <data name="Menu_Properties" xml:space="preserve">
+    <value>Proprietà…</value>
+  </data>
+  <data name="Menu_SingleLine" xml:space="preserve">
+    <value>Riga singola</value>
+  </data>
+  <data name="Menu_SnakeCase" xml:space="preserve">
+    <value>snake_case</value>
+  </data>
+  <data name="Menu_SqlFormat" xml:space="preserve">
+    <value>Formatta SQL</value>
+  </data>
+  <data name="Menu_Temp" xml:space="preserve">
+    <value>Temporaneo</value>
+  </data>
+  <data name="Menu_TitleCase" xml:space="preserve">
+    <value>Iniziali maiuscole</value>
+  </data>
+  <data name="Menu_TransformWithPreview" xml:space="preserve">
+    <value>Trasforma con anteprima…</value>
+  </data>
+  <data name="Menu_TrimWhitespace" xml:space="preserve">
+    <value>Rimuovi spazi ai bordi</value>
+  </data>
+  <data name="Menu_Uppercase" xml:space="preserve">
+    <value>MAIUSCOLO</value>
+  </data>
+  <data name="Op_AdminRestart" xml:space="preserve">
+    <value>Riavvio amministrativo</value>
+  </data>
+  <data name="Op_ArchiveStats" xml:space="preserve">
+    <value>Statistiche archivio</value>
+  </data>
+  <data name="Op_AssignGroup" xml:space="preserve">
+    <value>Assegnazione gruppo</value>
+  </data>
+  <data name="Op_ClearArchive" xml:space="preserve">
+    <value>Pulizia archivio</value>
+  </data>
+  <data name="Op_ClipProperties" xml:space="preserve">
+    <value>Proprietà clip</value>
+  </data>
+  <data name="Op_Compact" xml:space="preserve">
+    <value>Compattazione</value>
+  </data>
+  <data name="Op_Composition" xml:space="preserve">
+    <value>Composizione</value>
+  </data>
+  <data name="Op_CreateGroup" xml:space="preserve">
+    <value>Creazione gruppo</value>
+  </data>
+  <data name="Op_DatabaseBackup" xml:space="preserve">
+    <value>Backup database</value>
+  </data>
+  <data name="Op_DatabaseRestore" xml:space="preserve">
+    <value>Ripristino database</value>
+  </data>
+  <data name="Op_DeleteClip" xml:space="preserve">
+    <value>Eliminazione clip</value>
+  </data>
+  <data name="Op_DeleteGroup" xml:space="preserve">
+    <value>Eliminazione gruppo</value>
+  </data>
+  <data name="Op_EditImage" xml:space="preserve">
+    <value>Modifica immagine</value>
+  </data>
+  <data name="Op_Export" xml:space="preserve">
+    <value>Esportazione</value>
+  </data>
+  <data name="Op_Import" xml:space="preserve">
+    <value>Importazione</value>
+  </data>
+  <data name="Op_LoadGroups" xml:space="preserve">
+    <value>Caricamento gruppi</value>
+  </data>
+  <data name="Op_LoadHistory" xml:space="preserve">
+    <value>Caricamento della cronologia</value>
+  </data>
+  <data name="Op_OcrIndexing" xml:space="preserve">
+    <value>Indicizzazione OCR</value>
+  </data>
+  <data name="Op_Paste" xml:space="preserve">
+    <value>Incolla</value>
+  </data>
+  <data name="Op_PasteQueue" xml:space="preserve">
+    <value>Coda incolla</value>
+  </data>
+  <data name="Op_RenameGroup" xml:space="preserve">
+    <value>Rinomina gruppo</value>
+  </data>
+  <data name="Op_SaveClip" xml:space="preserve">
+    <value>Salvataggio clip</value>
+  </data>
+  <data name="Op_SaveSettings" xml:space="preserve">
+    <value>Salvataggio impostazioni</value>
+  </data>
+  <data name="Op_Transformation" xml:space="preserve">
+    <value>Trasformazione</value>
+  </data>
+  <data name="Password_ErrorMismatch" xml:space="preserve">
+    <value>Le password devono coincidere e contenere almeno 12 caratteri.</value>
+  </data>
+  <data name="Password_HelpConfirm" xml:space="preserve">
+    <value>Almeno 12 caratteri. Conserva la password: non è recuperabile.</value>
+  </data>
+  <data name="Password_HelpExport" xml:space="preserve">
+    <value>Password usata per esportare l'archivio.</value>
+  </data>
+  <data name="Password_Repeat" xml:space="preserve">
+    <value>Ripeti password</value>
+  </data>
+  <data name="Popup_Application" xml:space="preserve">
+    <value>Applicazione</value>
+  </data>
+  <data name="Popup_ClearGroupFilterToolTip" xml:space="preserve">
+    <value>Rimuovi filtro gruppo</value>
+  </data>
+  <data name="Popup_ClearSearchToolTip" xml:space="preserve">
+    <value>Azzera ricerca</value>
+  </data>
+  <data name="Popup_ClearTypeFilterToolTip" xml:space="preserve">
+    <value>Rimuovi filtro tipo</value>
+  </data>
+  <data name="Popup_DateFrom" xml:space="preserve">
+    <value>Dal</value>
+  </data>
+  <data name="Popup_DateTo" xml:space="preserve">
+    <value>Al</value>
+  </data>
+  <data name="Popup_DeleteFilteredToolTip" xml:space="preserve">
+    <value>Elimina risultati filtrati (conserva 'Non cancellare mai')</value>
+  </data>
+  <data name="Popup_FilterAll" xml:space="preserve">
+    <value>Tutti</value>
+  </data>
+  <data name="Popup_FilterContextPrefix" xml:space="preserve">
+    <value>Filtra per contesto corrente:
+</value>
+  </data>
+  <data name="Popup_FilterFavorites" xml:space="preserve">
+    <value>Preferiti</value>
+  </data>
+  <data name="Popup_FilterGroupToolTip" xml:space="preserve">
+    <value>Filtra per gruppo</value>
+  </data>
+  <data name="Popup_FilterImportant" xml:space="preserve">
+    <value>Importanti</value>
+  </data>
+  <data name="Popup_FilterTemp" xml:space="preserve">
+    <value>Temporanei</value>
+  </data>
+  <data name="Popup_FilterTypeToolTip" xml:space="preserve">
+    <value>Filtra per tipo</value>
+  </data>
+  <data name="Popup_LoadMore" xml:space="preserve">
+    <value>Carica altre</value>
+  </data>
+  <data name="Popup_OtherFiltersToolTip" xml:space="preserve">
+    <value>Altri filtri (applicazione, intervallo date ed eliminazione)</value>
+  </data>
+  <data name="Popup_SearchPlaceholder" xml:space="preserve">
+    <value>Cerca nella cronologia (premi Invio per incollare, Shift+Invio testo semplice)...</value>
+  </data>
+  <data name="Popup_Type_Files" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="Popup_Type_Hotkeys" xml:space="preserve">
+    <value>Tasti rapidi</value>
+  </data>
+  <data name="Popup_Type_Images" xml:space="preserve">
+    <value>Immagini</value>
+  </data>
+  <data name="Popup_Type_Links" xml:space="preserve">
+    <value>Link</value>
+  </data>
+  <data name="Popup_Type_Text" xml:space="preserve">
+    <value>Testo</value>
+  </data>
+  <data name="Properties_Captured" xml:space="preserve">
+    <value>Acquisito:</value>
+  </data>
+  <data name="Properties_Content" xml:space="preserve">
+    <value>Contenuto</value>
+  </data>
+  <data name="Properties_ContextFilter" xml:space="preserve">
+    <value>Filtro contestuale (URL o app)</value>
+  </data>
+  <data name="Properties_ContextFilterToolTip" xml:space="preserve">
+    <value>La voce compare nel popup solo se almeno uno dei token (separati da |) è contenuto nell'URL o nel titolo della finestra corrente. Lascia vuoto per mostrare sempre. Es: localhost/PassDelivery.Web|myothersite.com</value>
+  </data>
+  <data name="Properties_Description" xml:space="preserve">
+    <value>Descrizione</value>
+  </data>
+  <data name="Properties_Hotkey" xml:space="preserve">
+    <value>⌨️ Tasto rapido:</value>
+  </data>
+  <data name="Properties_Information" xml:space="preserve">
+    <value>Informazioni</value>
+  </data>
+  <data name="Properties_IsPassword" xml:space="preserve">
+    <value>🔒 Password (proteggi contenuto)</value>
+  </data>
+  <data name="Properties_LastUsed" xml:space="preserve">
+    <value>Ultimo utilizzo:</value>
+  </data>
+  <data name="Properties_Pasted" xml:space="preserve">
+    <value>Incollato:</value>
+  </data>
+  <data name="Properties_RevealProtected" xml:space="preserve">
+    <value>Mostra contenuto protetto</value>
+  </data>
+  <data name="Properties_Size" xml:space="preserve">
+    <value>Dimensione:</value>
+  </data>
+  <data name="Properties_Source" xml:space="preserve">
+    <value>Sorgente:</value>
+  </data>
+  <data name="Properties_Title" xml:space="preserve">
+    <value>Proprietà clip</value>
+  </data>
+  <data name="Properties_Type" xml:space="preserve">
+    <value>Tipo:</value>
+  </data>
+  <data name="Properties_UseCurrent" xml:space="preserve">
+    <value>Usa corrente</value>
+  </data>
+  <data name="Properties_UseCurrentToolTip" xml:space="preserve">
+    <value>Aggiunge il contesto corrente (URL o app). Se il campo ha già un valore, lo appende separato da |</value>
+  </data>
+  <data name="Rules_ApplyToSettings" xml:space="preserve">
+    <value>Applica alle impostazioni</value>
+  </data>
+  <data name="Rules_ColApplication" xml:space="preserve">
+    <value>Applicazione</value>
+  </data>
+  <data name="Rules_ColExclude" xml:space="preserve">
+    <value>Escludi</value>
+  </data>
+  <data name="Rules_ColGroup" xml:space="preserve">
+    <value>Gruppo</value>
+  </data>
+  <data name="Rules_ColRetention" xml:space="preserve">
+    <value>Durata (min)</value>
+  </data>
+  <data name="Rules_ColType" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="Rules_DeleteRow" xml:space="preserve">
+    <value>Elimina riga</value>
+  </data>
+  <data name="Rules_Help" xml:space="preserve">
+    <value>Una riga per regola. Applicazione vuota o * = tutte; tipo vuoto = tutti. Un'esclusione ha precedenza. Per gruppo e durata prevale l'ultimo valore compilato nelle regole applicabili. Durata 0 non aggiunge una scadenza.</value>
+  </data>
+  <data name="Rules_InvalidRule" xml:space="preserve">
+    <value>Regola non valida</value>
+  </data>
+  <data name="Rules_MoveDown" xml:space="preserve">
+    <value>Giù</value>
+  </data>
+  <data name="Rules_MoveUp" xml:space="preserve">
+    <value>Su</value>
+  </data>
+  <data name="Rules_Title" xml:space="preserve">
+    <value>Regole di cattura</value>
+  </data>
+  <data name="Settings_AutoDeleteDays" xml:space="preserve">
+    <value>Elimina clip ordinarie dopo N giorni dall'ultima copia (0 = conserva)</value>
+  </data>
+  <data name="Settings_CaptureImages" xml:space="preserve">
+    <value>Acquisisci immagini</value>
+  </data>
+  <data name="Settings_CaptureRulesBtn" xml:space="preserve">
+    <value>Regole per applicazione, tipo, gruppo e scadenza…</value>
+  </data>
+  <data name="Settings_DataFolder" xml:space="preserve">
+    <value>Cartella dati</value>
+  </data>
+  <data name="Settings_Defaults" xml:space="preserve">
+    <value>Predefiniti</value>
+  </data>
+  <data name="Settings_ExcludedApps" xml:space="preserve">
+    <value>Applicazioni escluse (nomi senza .exe, uno per riga; * e ? sono caratteri jolly)</value>
+  </data>
+  <data name="Settings_FilterAutoResetSeconds" xml:space="preserve">
+    <value>Reset filtri dopo N secondi di popup chiuso (0 = conserva)</value>
+  </data>
+  <data name="Settings_FixErrorsPrompt" xml:space="preserve">
+    <value>Correggi i valori numerici evidenziati prima di salvare.</value>
+  </data>
+  <data name="Settings_Header" xml:space="preserve">
+    <value>Impostazioni</value>
+  </data>
+  <data name="Settings_HotkeyLabel" xml:space="preserve">
+    <value>Scorciatoia globale (premi i tasti nel campo)</value>
+  </data>
+  <data name="Settings_HotkeyPressPrompt" xml:space="preserve">
+    <value>Premi una combinazione...</value>
+  </data>
+  <data name="Settings_HotkeyModifierRequired" xml:space="preserve">
+    <value>Serve almeno un modificatore (Ctrl/Alt/Shift/Win)</value>
+  </data>
+  <data name="Settings_IndexOcr" xml:space="preserve">
+    <value>Indicizza automaticamente il testo OCR delle nuove immagini</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Lingua</value>
+  </data>
+  <data name="Settings_MaxClipCount" xml:space="preserve">
+    <value>Numero massimo di clip (1–1.000.000)</value>
+  </data>
+  <data name="Settings_MaxHistorySizeMb" xml:space="preserve">
+    <value>Spazio massimo dei contenuti in MB (le clip conservate possono superarlo)</value>
+  </data>
+  <data name="Settings_MaxImageSizeKb" xml:space="preserve">
+    <value>Limite aggiuntivo immagini in KB (0 = solo tetto tecnico)</value>
+  </data>
+  <data name="Settings_MaxTextSizeKb" xml:space="preserve">
+    <value>Limite aggiuntivo del testo in KB (minimo 1)</value>
+  </data>
+  <data name="Settings_OcrLanguage" xml:space="preserve">
+    <value>Lingua OCR (vuoto = lingue di Windows; sono elencate quelle installate)</value>
+  </data>
+  <data name="Settings_PasswordPrivacyNote" xml:space="preserve">
+    <value>Le clip marcate Password sono protette con l'account Windows, nascoste nelle anteprime ed escluse dal JSON. Per trasferirle usa un backup cifrato.</value>
+  </data>
+  <data name="Settings_PreviewDelayMs" xml:space="preserve">
+    <value>Ritardo anteprima in ms (100–10.000)</value>
+  </data>
+  <data name="Settings_PreviewImages" xml:space="preserve">
+    <value>Anteprima immagini</value>
+  </data>
+  <data name="Settings_PreviewSizePx" xml:space="preserve">
+    <value>Dimensione anteprima (100–1.600)</value>
+  </data>
+  <data name="Settings_PreviewText" xml:space="preserve">
+    <value>Anteprima testo</value>
+  </data>
+  <data name="Settings_RespectPrivacy" xml:space="preserve">
+    <value>Rispetta le richieste delle applicazioni di escludere la clipboard dalla cronologia</value>
+  </data>
+  <data name="Settings_ShowNotifications" xml:space="preserve">
+    <value>Notifica le nuove clip senza mostrarne il contenuto</value>
+  </data>
+  <data name="Settings_StartWithWindows" xml:space="preserve">
+    <value>Avvia con Windows</value>
+  </data>
+  <data name="Settings_TabCapture" xml:space="preserve">
+    <value>Cattura e privacy</value>
+  </data>
+  <data name="Settings_TabGeneral" xml:space="preserve">
+    <value>Generali e archivio</value>
+  </data>
+  <data name="Settings_TabPreviews" xml:space="preserve">
+    <value>Anteprime</value>
+  </data>
+  <data name="Settings_TechnicalCeilingNote" xml:space="preserve">
+    <value>Ogni clip ha un tetto tecnico di 64 MB; ogni immagine può contenere al massimo 64 milioni di pixel.</value>
+  </data>
+  <data name="Settings_TempRetentionHours" xml:space="preserve">
+    <value>Durata delle clip Temp in ore (1–8.760)</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Clipboard Manager · Impostazioni</value>
+  </data>
+  <data name="Status_ArchiveCompacted" xml:space="preserve">
+    <value>Archivio compattato.</value>
+  </data>
+  <data name="Status_CapturePaused" xml:space="preserve">
+    <value>Cattura sospesa.</value>
+  </data>
+  <data name="Status_CaptureResumed" xml:space="preserve">
+    <value>Cattura riattivata.</value>
+  </data>
+  <data name="Status_ClipboardReadFailed" xml:space="preserve">
+    <value>Impossibile acquisire la clipboard; la cattura resta attiva.</value>
+  </data>
+  <data name="Status_ClipsCount" xml:space="preserve">
+    <value>{0}/{1} risultati · {2} clip</value>
+  </data>
+  <data name="Status_ClipsDeleted" xml:space="preserve">
+    <value>Eliminate {0} clip.</value>
+  </data>
+  <data name="Status_CopyNotArchived" xml:space="preserve">
+    <value>Una copia non è stata archiviata. La cattura resta attiva.</value>
+  </data>
+  <data name="Status_DefaultsLoaded" xml:space="preserve">
+    <value>Valori predefiniti caricati; premi Salva per applicarli.</value>
+  </data>
+  <data name="Status_ExportComplete" xml:space="preserve">
+    <value>Esportazione completata.</value>
+  </data>
+  <data name="Status_ImageSavedOcrQueueFull" xml:space="preserve">
+    <value>Immagine salvata. Coda OCR piena: usa l'indicizzazione manuale per completarla.</value>
+  </data>
+  <data name="Status_ImageSavedOcrUnavailable" xml:space="preserve">
+    <value>Immagine salvata. OCR non disponibile: controllare la lingua nelle impostazioni.</value>
+  </data>
+  <data name="Status_ImagesQueuedForOcr" xml:space="preserve">
+    <value>Accodate {0} immagini per la ricerca OCR.</value>
+  </data>
+  <data name="Status_PasteCancelled" xml:space="preserve">
+    <value>Incolla annullato.</value>
+  </data>
+  <data name="Status_Paused" xml:space="preserve">
+    <value>Cattura in pausa</value>
+  </data>
+  <data name="Status_ProtectedClipsSpaceLimit" xml:space="preserve">
+    <value>Spazio occupato da clip protette: aumentare il limite o liberare spazio.</value>
+  </data>
+  <data name="Status_QueueFullCopyDropped" xml:space="preserve">
+    <value>Coda clipboard piena: una copia non è stata archiviata.</value>
+  </data>
+  <data name="Status_SelectClipToExport" xml:space="preserve">
+    <value>Seleziona almeno una clip da esportare.</value>
+  </data>
+  <data name="Status_SettingsSaved" xml:space="preserve">
+    <value>Impostazioni salvate e applicate.</value>
+  </data>
+  <data name="Status_SqliteBackupComplete" xml:space="preserve">
+    <value>Backup SQLite completato (Password legate all'utente Windows).</value>
+  </data>
+  <data name="Title_BackupPassword" xml:space="preserve">
+    <value>Password del backup</value>
+  </data>
+  <data name="Transform_AddStep" xml:space="preserve">
+    <value>Aggiungi passaggio</value>
+  </data>
+  <data name="Transform_ApplyError" xml:space="preserve">
+    <value>Impossibile applicare la trasformazione: {0}</value>
+  </data>
+  <data name="Transform_CamelCase" xml:space="preserve">
+    <value>camelCase</value>
+  </data>
+  <data name="Transform_ClearSteps" xml:space="preserve">
+    <value>Azzera passaggi</value>
+  </data>
+  <data name="Transform_HtmlDecode" xml:space="preserve">
+    <value>Decodifica HTML</value>
+  </data>
+  <data name="Transform_HtmlEncode" xml:space="preserve">
+    <value>Codifica HTML</value>
+  </data>
+  <data name="Transform_JsonFormat" xml:space="preserve">
+    <value>Formatta JSON</value>
+  </data>
+  <data name="Transform_KebabCase" xml:space="preserve">
+    <value>kebab-case</value>
+  </data>
+  <data name="Transform_Lowercase" xml:space="preserve">
+    <value>minuscolo</value>
+  </data>
+  <data name="Transform_PascalCase" xml:space="preserve">
+    <value>PascalCase</value>
+  </data>
+  <data name="Transform_PasteResult" xml:space="preserve">
+    <value>Incolla risultato</value>
+  </data>
+  <data name="Transform_PlainText" xml:space="preserve">
+    <value>Testo semplice</value>
+  </data>
+  <data name="Transform_PreviewChosen" xml:space="preserve">
+    <value>Anteprima della trasformazione scelta</value>
+  </data>
+  <data name="Transform_RemoveEmptyLines" xml:space="preserve">
+    <value>Rimuovi righe vuote</value>
+  </data>
+  <data name="Transform_SingleLine" xml:space="preserve">
+    <value>Riga singola</value>
+  </data>
+  <data name="Transform_SnakeCase" xml:space="preserve">
+    <value>snake_case</value>
+  </data>
+  <data name="Transform_SqlFormat" xml:space="preserve">
+    <value>Formatta SQL</value>
+  </data>
+  <data name="Transform_Title" xml:space="preserve">
+    <value>Trasforma testo</value>
+  </data>
+  <data name="Transform_TitleCase" xml:space="preserve">
+    <value>Iniziali maiuscole</value>
+  </data>
+  <data name="Transform_TrimWhitespace" xml:space="preserve">
+    <value>Rimuovi spazi ai bordi</value>
+  </data>
+  <data name="Transform_Uppercase" xml:space="preserve">
+    <value>MAIUSCOLO</value>
+  </data>
+  <data name="Transform_UrlDecode" xml:space="preserve">
+    <value>Decodifica URL</value>
+  </data>
+  <data name="Transform_UrlEncode" xml:space="preserve">
+    <value>Codifica URL</value>
+  </data>
+  <data name="Transform_XmlFormat" xml:space="preserve">
+    <value>Formatta XML</value>
+  </data>
+  <data name="Tray_ArchiveStats" xml:space="preserve">
+    <value>Statistiche archivio</value>
+  </data>
+  <data name="Tray_BackupSqlite" xml:space="preserve">
+    <value>Backup SQLite…</value>
+  </data>
+  <data name="Tray_CompactArchive" xml:space="preserve">
+    <value>Compatta archivio</value>
+  </data>
+  <data name="Tray_Exit" xml:space="preserve">
+    <value>Esci</value>
+  </data>
+  <data name="Tray_ExportArchive" xml:space="preserve">
+    <value>Esporta archivio…</value>
+  </data>
+  <data name="Tray_Groups" xml:space="preserve">
+    <value>Gruppi…</value>
+  </data>
+  <data name="Tray_ImportArchive" xml:space="preserve">
+    <value>Importa archivio…</value>
+  </data>
+  <data name="Tray_IndexImages" xml:space="preserve">
+    <value>Indicizza immagini esistenti</value>
+  </data>
+  <data name="Tray_LogFolder" xml:space="preserve">
+    <value>Cartella log</value>
+  </data>
+  <data name="Tray_MaintenanceFailed" xml:space="preserve">
+    <value>Manutenzione non riuscita; consulta i log.</value>
+  </data>
+  <data name="Tray_MergeSqlite" xml:space="preserve">
+    <value>Unisci backup SQLite…</value>
+  </data>
+  <data name="Tray_PauseCapture" xml:space="preserve">
+    <value>Pausa cattura</value>
+  </data>
+  <data name="Tray_PauseIndefinite" xml:space="preserve">
+    <value>Fino a riattivazione</value>
+  </data>
+  <data name="Tray_PauseMinutes" xml:space="preserve">
+    <value>{0} minuti</value>
+  </data>
+  <data name="Tray_Resume" xml:space="preserve">
+    <value>Riattiva</value>
+  </data>
+  <data name="Tray_Settings" xml:space="preserve">
+    <value>Impostazioni…</value>
+  </data>
+  <data name="Tray_ShowHistory" xml:space="preserve">
+    <value>Mostra cronologia</value>
+  </data>
+  <data name="Common_Error" xml:space="preserve">
+    <value>Errore</value>
+  </data>
+  <data name="Annotator_ErrorCopy" xml:space="preserve">
+    <value>Errore durante la copia dell'immagine: {0}</value>
+  </data>
+  <data name="Annotator_ErrorPasteDirect" xml:space="preserve">
+    <value>Errore durante l'incolla diretto: {0}</value>
+  </data>
+  <data name="Annotator_SaveDialogTitle" xml:space="preserve">
+    <value>Salva immagine annotata</value>
+  </data>
+  <data name="Annotator_ImageFilter" xml:space="preserve">
+    <value>Immagine PNG (*.png)|*.png|Immagine JPEG (*.jpg)|*.jpg</value>
+  </data>
+  <data name="Annotator_ImageSavedIn" xml:space="preserve">
+    <value>💾 Immagine salvata in: {0}</value>
+  </data>
+  <data name="Annotator_ErrorSaveFile" xml:space="preserve">
+    <value>Errore durante il salvataggio del file: {0}</value>
+  </data>
+  <data name="Annotator_StepResetStatus" xml:space="preserve">
+    <value>Contatore step reimpostato a 1.</value>
+  </data>
+  <data name="Annotator_StatusPen" xml:space="preserve">
+    <value>✏️ Disegna a mano libera. Trascina con il mouse.</value>
+  </data>
+  <data name="Annotator_StatusHighlighter" xml:space="preserve">
+    <value>🖍️ Evidenziatore semitrasparente. Trascina per evidenziare testo o aree.</value>
+  </data>
+  <data name="Annotator_StatusRectangle" xml:space="preserve">
+    <value>⬛ Rettangolo: Trascina per creare un riquadro.</value>
+  </data>
+  <data name="Annotator_StatusEllipse" xml:space="preserve">
+    <value>⭕ Cerchio / Ellisse: Trascina per cerchiare un'area.</value>
+  </data>
+  <data name="Annotator_StatusArrow" xml:space="preserve">
+    <value>➡️ Freccia: Trascina dall'origine verso il punto da indicare.</value>
+  </data>
+  <data name="Annotator_StatusLine" xml:space="preserve">
+    <value>📏 Linea: Trascina per tracciare una linea retta.</value>
+  </data>
+  <data name="Annotator_StatusText" xml:space="preserve">
+    <value>🔤 Testo: Clicca sul punto desiderato e digita.</value>
+  </data>
+  <data name="Annotator_StatusBadge" xml:space="preserve">
+    <value>🔢 Badge Step: Clicca per posizionare il punto ({0}).</value>
+  </data>
+  <data name="Annotator_StatusBlur" xml:space="preserve">
+    <value>Pixelatura decorativa: per nascondere dati usa Copertura opaca.</value>
+  </data>
+  <data name="Annotator_StatusRedact" xml:space="preserve">
+    <value>Copertura opaca: trascina sull'area da nascondere nell'immagine esportata.</value>
+  </data>
+  <data name="Annotator_StatusCrop" xml:space="preserve">
+    <value>✂️ Ritaglio: Trascina un rettangolo per ritagliare l'immagine.</value>
+  </data>
+  <data name="Annotator_StatusDefault" xml:space="preserve">
+    <value>Seleziona uno strumento e usa il mouse.</value>
+  </data>
+  <data name="Annotator_StatusPixelated" xml:space="preserve">
+    <value>Area pixelata. Per nascondere dati sensibili usa Copertura opaca.</value>
+  </data>
+  <data name="Annotator_StatusCropped" xml:space="preserve">
+    <value>✂️ Immagine ritagliata a {0} × {1} px.</value>
+  </data>
+</root>
